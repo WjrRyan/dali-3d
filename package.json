@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "three": "^0.183.2",
-    "howler": "^2.2.4"
+    "howler": "^2.2.4",
+    "three": "^0.183.2"
   },
   "devDependencies": {
     "vite": "^7.3.1"

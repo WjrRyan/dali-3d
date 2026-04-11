@@ -334,3 +334,7 @@ window.addEventListener('resize', () => {
 // --- Start ---
 tick()
 console.log('Dali 3D loaded. Click "进入大理" to start exploring!')
+
+// Expose for screenshot scripting (harmless for production)
+window.__camera = camera
+window.__orbitControls = orbitControls
