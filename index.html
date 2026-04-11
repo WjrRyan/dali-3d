@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dali, Yunnan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="welcome">
+      <div class="welcome-content">
+        <h1 class="title-zh">大理</h1>
+        <p class="title-en">Dali, Yunnan</p>
+        <p class="subtitle">风花雪月 &middot; 苍山洱海</p>
+        <button id="enter-btn">进入大理</button>
+        <div class="controls-hint">
+          <span>WASD 移动</span>
+          <span>鼠标 环顾</span>
+          <span>ESC 暂停</span>
+        </div>
+      </div>
+    </div>
+    <div id="hud" style="display:none;">
+      <div id="location-name"></div>
+      <div id="game-clock"></div>
+    </div>
+    <div id="minimap-container" style="display:none;">
+      <canvas id="minimap" width="160" height="160"></canvas>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
