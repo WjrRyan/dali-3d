@@ -148,34 +148,45 @@ export function createTerrain(scene) {
 
     positions[i + 1] = height
 
+    const cultivatedBand =
+      distFromLake > 1.08 && distFromLake < 1.55 && z < 140 && z > -460 ? 1 : 0
+    const fieldPattern = (Math.sin(x * 0.09 + z * 0.028) + Math.sin(z * 0.06)) * 0.5
+
     // Vertex coloring by elevation
     const h = height
     if (h < LAKE_ELEVATION + 0.5) {
       // Underwater / lake bed
-      colors[i] = 0.3; colors[i + 1] = 0.35; colors[i + 2] = 0.25
+      colors[i] = 0.28; colors[i + 1] = 0.38; colors[i + 2] = 0.34
     } else if (h < LAKE_ELEVATION + 3) {
       // Sandy shore
-      colors[i] = 0.76; colors[i + 1] = 0.70; colors[i + 2] = 0.50
+      colors[i] = 0.8; colors[i + 1] = 0.75; colors[i + 2] = 0.6
     } else if (h < 25) {
       // Lowland green (farmland / grass)
-      const g = 0.45 + noise2.noise2D(x * 0.05, z * 0.05) * 0.1
-      colors[i] = 0.22; colors[i + 1] = g; colors[i + 2] = 0.12
+      if (cultivatedBand) {
+        const stripe = 0.5 + fieldPattern * 0.18
+        colors[i] = 0.34 + stripe * 0.14
+        colors[i + 1] = 0.45 + stripe * 0.16
+        colors[i + 2] = 0.19 + stripe * 0.08
+      } else {
+        const g = 0.47 + noise2.noise2D(x * 0.05, z * 0.05) * 0.09
+        colors[i] = 0.24; colors[i + 1] = g; colors[i + 2] = 0.14
+      }
     } else if (h < 55) {
       // Hillsides - transition green to brown
       const t = (h - 25) / 30
-      colors[i] = 0.22 + t * 0.2; colors[i + 1] = 0.45 - t * 0.12; colors[i + 2] = 0.12 + t * 0.1
+      colors[i] = 0.24 + t * 0.2; colors[i + 1] = 0.44 - t * 0.08; colors[i + 2] = 0.15 + t * 0.12
     } else if (h < 85) {
       // Alpine rock
       const t = (h - 55) / 30
-      colors[i] = 0.42 + t * 0.1; colors[i + 1] = 0.38 + t * 0.05; colors[i + 2] = 0.32 + t * 0.1
+      colors[i] = 0.44 + t * 0.08; colors[i + 1] = 0.4 + t * 0.07; colors[i + 2] = 0.34 + t * 0.12
     } else if (h < 110) {
       // Rock to snow transition (narrower band for dramatic snow line)
       const t = (h - 85) / 25
-      colors[i] = 0.52 + t * 0.42; colors[i + 1] = 0.43 + t * 0.5; colors[i + 2] = 0.42 + t * 0.54
+      colors[i] = 0.56 + t * 0.36; colors[i + 1] = 0.5 + t * 0.42; colors[i + 2] = 0.48 + t * 0.46
     } else {
       // Snow caps (brighter, more prominent)
       const snowNoise = noise2.noise2D(x * 0.02, z * 0.02) * 0.04
-      colors[i] = 0.95 + snowNoise; colors[i + 1] = 0.97 + snowNoise; colors[i + 2] = 0.99 + snowNoise
+      colors[i] = 0.94 + snowNoise; colors[i + 1] = 0.97 + snowNoise; colors[i + 2] = 0.995 + snowNoise
     }
   }
 

@@ -3,31 +3,81 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dali, Yunnan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;600&display=swap" rel="stylesheet">
+    <title>大理 · 苍山洱海漫游</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="welcome">
-      <div class="welcome-content">
+      <div class="welcome-panel">
+        <p class="eyebrow">YUNNAN IMMERSIVE LANDSCAPE</p>
+        <p class="title-kicker">风花雪月</p>
         <h1 class="title-zh">大理</h1>
-        <p class="title-en">Dali, Yunnan</p>
-        <p class="subtitle">风花雪月 &middot; 苍山洱海</p>
-        <button id="enter-btn">进入大理</button>
-        <div class="controls-hint">
-          <span>WASD 移动</span>
-          <span>鼠标 环顾</span>
-          <span>ESC 暂停</span>
+        <p class="title-en">Between Cangshan And Erhai</p>
+        <p class="subtitle">
+          从南岸高处望向苍山与洱海，水色、古城与三塔在同一条视线里慢慢展开。
+        </p>
+
+        <div class="poem-strip">
+          <span>下关风</span>
+          <span>上关花</span>
+          <span>苍山雪</span>
+          <span>洱海月</span>
+        </div>
+
+        <div class="welcome-meta">
+          <div class="meta-card">
+            <span>漫游方式</span>
+            <strong>WASD / 鼠标环顾</strong>
+          </div>
+          <div class="meta-card">
+            <span>进入路径</span>
+            <strong>先看湖山，再入古城与三塔</strong>
+          </div>
+          <div class="meta-card">
+            <span>节奏</span>
+            <strong>昼夜循环 · 风景导览</strong>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button id="enter-btn">进入大理</button>
+          <p class="enter-hint">建议先停一会儿，看苍山雪线与洱海水光。</p>
         </div>
       </div>
     </div>
-    <div id="hud" style="display:none;">
-      <div id="location-name"></div>
-      <div id="game-clock"></div>
+
+    <div id="hud" style="display: none">
+      <div class="hud-card">
+        <span id="location-kicker">DALI GUIDE</span>
+        <div id="location-name"></div>
+        <div id="location-copy"></div>
+      </div>
+
+      <div class="hud-meta">
+        <div class="hud-badge">
+          <span>时刻</span>
+          <strong id="game-clock"></strong>
+        </div>
+        <div class="hud-badge hud-badge-soft">
+          <span>主题</span>
+          <strong>风花雪月</strong>
+        </div>
+      </div>
     </div>
-    <div id="minimap-container" style="display:none;">
+
+    <div id="minimap-container" style="display: none">
+      <div class="minimap-header">
+        <span>漫游导览</span>
+        <span>苍山 · 洱海</span>
+      </div>
       <canvas id="minimap" width="160" height="160"></canvas>
     </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

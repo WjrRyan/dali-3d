@@ -21,12 +21,13 @@ export function createErhaiLake(scene, renderer) {
     ),
     sunDirection: new THREE.Vector3(0.7, 0.5, 0),
     sunColor: 0xffffff,
-    waterColor: 0x003344,
-    distortionScale: 5.0,
+    waterColor: 0x2e6d78,
+    distortionScale: 3.4,
     fog: true,
-    alpha: 0.9,
+    alpha: 0.94,
   })
 
+  water.material.uniforms['size'].value = 1.2
   water.rotation.x = -Math.PI / 2
   water.position.set(LAKE_CENTER.x, LAKE_ELEVATION, LAKE_CENTER.z)
   scene.add(water)
@@ -36,8 +37,6 @@ export function createErhaiLake(scene, renderer) {
 
 export function updateWater(water, sunPosition) {
   if (!water || !sunPosition) return
-  water.material.uniforms['time'].value += 1.0 / 60.0
-  if (sunPosition) {
-    water.material.uniforms['sunDirection'].value.copy(sunPosition).normalize()
-  }
+  water.material.uniforms.time.value += 0.75 / 60
+  water.material.uniforms.sunDirection.value.copy(sunPosition).normalize()
 }

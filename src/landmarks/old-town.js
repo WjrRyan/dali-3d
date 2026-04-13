@@ -71,6 +71,16 @@ export function createDaliOldTown(scene, getTerrainHeight) {
     roughness: 0.8,
   })
 
+  const indigoPaint = new THREE.MeshStandardMaterial({
+    color: 0x35506a,
+    roughness: 0.72,
+  })
+
+  const flowerBloom = new THREE.MeshStandardMaterial({
+    color: 0xD5A8BC,
+    roughness: 0.78,
+  })
+
   // Seeded random for consistent layout
   let seed = 42
   function rand() {
@@ -204,6 +214,133 @@ export function createDaliOldTown(scene, getTerrainHeight) {
     house.add(thresh)
 
     return house
+  }
+
+  function createPaifang(x, z, baseY, rotation) {
+    const gate = new THREE.Group()
+
+    const columnGeo = new THREE.BoxGeometry(1.1, 6.5, 1.1)
+    const beamGeo = new THREE.BoxGeometry(16, 1, 1.1)
+    const midBeamGeo = new THREE.BoxGeometry(10.5, 0.8, 1)
+
+    for (const offset of [-6.2, 0, 6.2]) {
+      const column = new THREE.Mesh(columnGeo, whiteWall)
+      column.position.set(offset, 3.25, 0)
+      column.castShadow = true
+      gate.add(column)
+    }
+
+    const topBeam = new THREE.Mesh(beamGeo, darkWood)
+    topBeam.position.set(0, 5.9, 0)
+    topBeam.castShadow = true
+    gate.add(topBeam)
+
+    const midBeam = new THREE.Mesh(midBeamGeo, darkWood)
+    midBeam.position.set(0, 4.6, 0)
+    midBeam.castShadow = true
+    gate.add(midBeam)
+
+    const signboard = new THREE.Mesh(new THREE.BoxGeometry(5.5, 1.4, 0.18), indigoPaint)
+    signboard.position.set(0, 5.1, 0.62)
+    gate.add(signboard)
+
+    const roofShape = new THREE.Shape()
+    roofShape.moveTo(-8.8, 0)
+    roofShape.lineTo(-2.2, 2.8)
+    roofShape.lineTo(2.2, 2.8)
+    roofShape.lineTo(8.8, 0)
+    roofShape.closePath()
+    const roofGeo = new THREE.ExtrudeGeometry(roofShape, {
+      depth: 3.2,
+      bevelEnabled: false,
+    })
+    const roof = new THREE.Mesh(roofGeo, grayRoof)
+    roof.position.set(0, 6.2, -1.6)
+    roof.castShadow = true
+    gate.add(roof)
+
+    gate.position.set(x, baseY, z)
+    gate.rotation.y = rotation
+    return gate
+  }
+
+  function createScreenWall(x, z, baseY) {
+    const wallGroup = new THREE.Group()
+
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(9, 4.8, 1.2), whiteWall)
+    wall.position.set(0, 2.4, 0)
+    wall.castShadow = true
+    wall.receiveShadow = true
+    wallGroup.add(wall)
+
+    const topCap = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.45, 1.5), grayRoof)
+    topCap.position.set(0, 5, 0)
+    topCap.castShadow = true
+    wallGroup.add(topCap)
+
+    const emblem = new THREE.Mesh(
+      new THREE.TorusGeometry(1.2, 0.14, 10, 32),
+      indigoPaint
+    )
+    emblem.position.set(0, 2.8, 0.65)
+    wallGroup.add(emblem)
+
+    wallGroup.position.set(x, baseY, z)
+    return wallGroup
+  }
+
+  function createBannerLine(startX, endX, z, baseY) {
+    const bannerGroup = new THREE.Group()
+    const poleMat = new THREE.MeshStandardMaterial({
+      color: 0x524239,
+      roughness: 0.85,
+    })
+    const bannerMat = new THREE.MeshStandardMaterial({
+      color: 0x3B5872,
+      roughness: 0.72,
+      side: THREE.DoubleSide,
+    })
+
+    for (const x of [startX, endX]) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 5.8, 6), poleMat)
+      pole.position.set(x, baseY + 2.9, z)
+      pole.castShadow = true
+      bannerGroup.add(pole)
+    }
+
+    const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, Math.abs(endX - startX), 4), poleMat)
+    rope.position.set((startX + endX) / 2, baseY + 5.1, z)
+    rope.rotation.z = Math.PI / 2
+    bannerGroup.add(rope)
+
+    for (let i = 0; i < 5; i++) {
+      const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2), bannerMat)
+      banner.position.set(startX + 2 + i * 3, baseY + 4.1, z + 0.05)
+      banner.rotation.y = Math.PI
+      bannerGroup.add(banner)
+    }
+
+    return bannerGroup
+  }
+
+  function addFlowerBed(x, z, baseY) {
+    const bedBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.1, 1.25, 0.38, 10),
+      stonePath
+    )
+    bedBase.position.set(x, baseY + 0.19, z)
+    townGroup.add(bedBase)
+
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2
+      const bloom = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 8), flowerBloom)
+      bloom.position.set(
+        x + Math.cos(angle) * 0.56,
+        baseY + 0.5 + Math.random() * 0.25,
+        z + Math.sin(angle) * 0.56
+      )
+      townGroup.add(bloom)
+    }
   }
 
   // === Generate town layout ===
@@ -382,6 +519,20 @@ export function createDaliOldTown(scene, getTerrainHeight) {
   pavRoof.rotation.y = Math.PI / 8
   pavRoof.castShadow = true
   townGroup.add(pavRoof)
+
+  const ceremonialGateY = getTerrainHeight(TOWN_X, TOWN_Z - halfGrid - 18)
+  townGroup.add(createPaifang(TOWN_X, TOWN_Z - halfGrid - 18, ceremonialGateY, 0))
+
+  const screenWallY = getTerrainHeight(TOWN_X, TOWN_Z - halfGrid + 18)
+  townGroup.add(createScreenWall(TOWN_X, TOWN_Z - halfGrid + 18, screenWallY))
+
+  townGroup.add(createBannerLine(TOWN_X - 10, TOWN_X + 10, TOWN_Z - 16, pavilionY))
+  townGroup.add(createBannerLine(TOWN_X - 10, TOWN_X + 10, TOWN_Z + 16, pavilionY))
+
+  addFlowerBed(TOWN_X - 12, TOWN_Z - 12, pavilionY)
+  addFlowerBed(TOWN_X + 12, TOWN_Z - 12, pavilionY)
+  addFlowerBed(TOWN_X - 12, TOWN_Z + 12, pavilionY)
+  addFlowerBed(TOWN_X + 12, TOWN_Z + 12, pavilionY)
 
   scene.add(townGroup)
   return townGroup
